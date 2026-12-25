@@ -89,7 +89,7 @@ func layout():
 	slots.clear()
 	for i in 3:
 		slots.append(place(label(hud,"",18,IVORY),w*.5-300+200*i,h-68,200,40,true))
-	place(label(hud,"Karte   ·   Journal   ·   Esc",14),w-270,h-43,245,30,true)
+	place(label(hud,"M  Karte   ·   J  Journal   ·   P  Pause" if OS.has_feature("web") else "Karte   ·   Journal   ·   Esc",14),w-270,h-43,245,30,true)
 	if screen!="":
 		draw_screen()
 
@@ -197,7 +197,7 @@ func draw_screen():
 		button(list,"Einstellungen",settings)
 		if screen=="pause":
 			button(list,"Speichern und zum Titel",game.title)
-		else:
+		elif not OS.has_feature("web"):
 			button(list,"Beenden",get_tree().quit)
 		return
 	rect(panel,Vector2.ZERO,root.size,Color("070e14b0"))
@@ -308,13 +308,15 @@ func notify(words):
 	toast_time = 4
 
 func _input(event):
+	if OS.has_feature("web") and screen=="" and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	if waiting:
 		if event.keycode!=KEY_ESCAPE:
 			game.remap(waiting,event.physical_keycode)
 		listen("")
-	elif event.keycode==KEY_ESCAPE:
+	elif event.keycode==KEY_ESCAPE or (OS.has_feature("web") and event.keycode==KEY_P):
 		back()
 	elif screen=="dialog" and (event.keycode in [KEY_ENTER,KEY_SPACE] or event.is_action_pressed("Benutzen")):
 		back()

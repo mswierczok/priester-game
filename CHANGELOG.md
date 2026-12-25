@@ -11,3 +11,8 @@
 - Titelkamera vom Spielerkörper getrennt. Flussgrund und Uferblenden aus der Spiegelkamera entfernt.
 - Eigene synthetische Klänge und kurze Motive mit Orts- und Gefahrenwechseln ergänzt. Start der Umgebungsgeräusche bis zum Spielbeginn verschoben.
 - Zehn automatisierte Tests und eine separate Grafikprüfung bereitgestellt. Testdaten bleiben getrennt von normalen Spielständen.
+
+## Browserfassung
+- WebGL-2-Export für GitHub Pages mit lokaler Speicherung und deutschem Ladebildschirm ergänzt.
+- Im Web pausiert zusätzlich P. Ein Klick ins Spielfeld kann die Maus wieder einfangen.
+- Den direkten Veröffentlichungsablauf des Projekts in AGENTS.md festgehalten.

@@ -76,7 +76,7 @@ func begin():
 	sync_world()
 	ui.open("")
 	persist()
-	ui.notify("W A S D   ·   Maus zum Umsehen   ·   Esc für die Steuerung")
+	ui.notify("W A S D   ·   E zum Sprechen   ·   P für Pause   ·   Klick zum Umsehen" if OS.has_feature("web") else "W A S D   ·   Maus zum Umsehen   ·   Esc für die Steuerung")
 
 func resume_save():
 	reset()

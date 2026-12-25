@@ -5,7 +5,7 @@ var path := "user://options.cfg"
 var keys := ACTIONS.DEFAULTS.duplicate()
 var master := 0.64
 var look := 0.003
-var high := true
+var high := not OS.has_feature("web")
 
 func load_config():
 	var file := ConfigFile.new()
@@ -25,7 +25,7 @@ func persist():
 	return file.save(path)==OK
 
 func bind(action,key):
-	if key in [0,KEY_ESCAPE]:
+	if key in [0,KEY_ESCAPE] or (OS.has_feature("web") and key == KEY_P):
 		return
 	var conflict = keys.find_key(key)
 	if conflict!=null:

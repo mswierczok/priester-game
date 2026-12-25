@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="./web/">
+<title>Priester · Die letzte Flamme</title>
+<meta name="theme-color" content="#101920">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#080e12;color:#fff4df;overflow:hidden}
+canvas{display:block;width:min(100vw,177.77778dvh);height:auto;aspect-ratio:16/9;outline:none;touch-action:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;
+background:linear-gradient(#0b1620a6,#08131bf5),url('../docs/screenshots/village.png') center/cover}
+h1{font:normal clamp(38px,8vw,92px) Georgia,serif;letter-spacing:.065em;margin:0;text-shadow:0 2px 6px #0008}
+small,p,a{font:16px/1.5 system-ui,sans-serif}
+small{color:#edc789;font-size:clamp(11px,2vw,15px);letter-spacing:.32em;text-transform:uppercase}
+progress{width:100%;height:4px;accent-color:#edc789;margin-top:3rem}
+a{color:#edc789}
+#message{max-width:34rem}
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1280" height="720" tabindex="0" aria-label="Priester – Die letzte Flamme"></canvas>
+<section id="loading" role="status">
+<h1>PRIESTER</h1>
+<small>Die letzte Flamme</small>
+<progress id="progress"></progress>
+<p id="message">Weidenau wird geladen …</p>
+<small>Tastatur &amp; Maus</small>
+<a id="retry" href="../" hidden>Erneut versuchen</a>
+</section>
+<script src="$GODOT_URL"></script>
+<script>
+const loading = document.querySelector('#loading');
+const message = document.querySelector('#message');
+const progress = document.querySelector('#progress');
+function failure(error) {
+  console.error(error);
+  loading.style.display = 'grid';
+  progress.hidden = true;
+  message.textContent = error.message || 'Das Spiel konnte nicht geladen werden. Prüfe deine Verbindung und die WebGL-2-Unterstützung.';
+  document.querySelector('#retry').hidden = false;
+}
+async function start() {
+  if (!window.Engine) throw Error('Die Spiel-Engine konnte nicht geladen werden.');
+  const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
+  if (missing.length) throw Error('Bitte verwende einen aktuellen Browser mit aktivierter Grafikbeschleunigung. Fehlende Funktionen – '+missing.join(', '));
+  const engine = new Engine($GODOT_CONFIG);
+  await engine.startGame({
+    canvas: document.querySelector('#canvas'),
+    onProgress(current, total) {
+      if (!total) return;
+      progress.max = total;
+      progress.value = current;
+      if (current >= total) message.textContent = 'Das Dorf erwacht …';
+    },
+    onExit: () => failure(Error('Das Spiel wurde beendet.'))
+  });
+  loading.style.display = 'none';
+}
+start().catch(failure);
+</script>
+</body>
+</html>

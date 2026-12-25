@@ -2,14 +2,28 @@
 
 ## Priester · Die letzte Flamme
 
-Ein spielbarer 3D-Prototyp für Desktop-PCs. Ein Kind ist verschwunden.
+**[Im Browser spielen](https://mswierczok.github.io/priester-game/)**
+
+Ein spielbarer 3D-Prototyp für Browser und Desktop-PCs. Ein Kind ist verschwunden.
 Über dem Markt von Weidenau hängt eine Glocke, die seit vierzig Jahren
 schweigt. Erkunde das Tal als Silas, ein junger Priester mit einer
 unerwarteten Gabe.
 
 ![Silas auf der Dorfstraße von Weidenau](docs/screenshots/village.png)
 
-### Spielen
+### Im Browser
+
+Ein aktueller Desktop-Browser mit WebGL 2, aktivierter Grafikbeschleunigung,
+Tastatur und Maus wird benötigt. Beim ersten Start lädt die Seite die
+WebAssembly-Engine und erzeugt das Dorf. Wähle „Neues Spiel“ und klicke
+bei Bedarf ins Spielfeld, um die Maus wieder einzufangen. Mit P pausierst du
+auch dann, wenn der Browser Escape für die Mausfreigabe verwendet.
+
+Der Spielstand bleibt im Browserprofil auf diesem Gerät. Das Löschen der
+Websitedaten oder das Schließen einer privaten Sitzung kann den Spielstand
+entfernen. Es gibt keine Synchronisierung mit der Desktop-Version.
+
+### Auf dem Desktop
 
 Die Desktop-Ausgabe vollständig entpacken. Unter Windows `Priester.exe`
 starten, unter Linux `./Priester.x86_64`. Die Datei `Priester.pck` muss im

@@ -66,7 +66,7 @@ func build(kit):
 func scatter():
 	var r = k.random
 	var leaf = ["536638","899344","b98938","cb6629","6f8438"]
-	for i in 1450:
+	for i in (780 if OS.has_feature("web") else 1450):
 		var x: float = r.randf_range(-149,149)
 		var z: float = r.randf_range(-149,149)
 		var pos := Vector2(x,z)
@@ -81,10 +81,10 @@ func scatter():
 		tree(Vector3(x,0,z),height,tint,i%3!=0)
 	for p in [Vector3(-8,0,21),Vector3(7,0,17),Vector3(9,0,-4),Vector3(-15,0,-5),Vector3(14,0,-22),Vector3(-22,0,10)]:
 		tree(p,7.6,leaf[r.randi()%5],false)
-	for i in 25500:
+	for i in (8200 if OS.has_feature("web") else 25500):
 		var x: float = r.randf_range(-115,115)
 		var z: float = r.randf_range(-112,112)
-		if i<10000:
+		if i<(3500 if OS.has_feature("web") else 10000):
 			x *= 0.32
 			z *= 0.4
 		if absf(x-47)<7 or (absf(x+3)<6 and absf(z+21)<9) or (absf(x-94)<16 and absf(z+60)<22):

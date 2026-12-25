@@ -70,3 +70,24 @@ und erwartet explizite Erfolgsmeldungen. `play.gd` prüft Eingaben, Menüs,
 Stationen, Inventarstatus und Laden mit gezielten Positionswechseln.
 `routes.gd` läuft Teilstrecken physisch. Der Rest prüft Controller,
 Kollision, Gaben, Glocke, Story, Spielstände, Einstellungen und PCM-Signale.
+
+## Web und GitHub Pages
+
+Die Website läuft unter dem Projektpfad `/priester-game/`. GitHub Pages
+liefert den Stamm von `main` mit `.nojekyll` direkt aus. Die Seite referenziert
+die Engine relativ über `web/`. Godot 4.7.2 mit der Exportvorlage
+`web_nothreads_release.zip` erzeugt WebAssembly ohne SharedArrayBuffer.
+Der Build benötigt keine benutzerdefinierten COOP- oder COEP-Header.
+WebGL 2 nutzt den Compatibility-Renderer. Die Browserfassung startet
+mit weniger Vegetation, ohne MSAA und mit der Grafikstufe „Sparsam“.
+Mausfang und Wiedergabe können eine Eingabe des Spielers erfordern.
+
+1. `tools/build-web.sh` mit den zur Engine passenden Vorlagen ausführen.
+2. `python3 tests/web_smoke.py` prüft den Export mit Chromium und
+   Software-WebGL über einen lokalen Server mit dem Pages-Unterpfad.
+3. `index.html` und `web/` mit den Quellen übernehmen. Der GitHub-eigene
+   Pages-Build veröffentlicht nach dem Push auf `main` die eingecheckte
+   Webversion. GitHub führt selbst keinen Godot-Export aus.
+
+Für eine lokale Vorschau einen HTTP-Server im Repository-Stamm starten.
+Direktes Öffnen der HTML-Datei per Doppelklick unterstützt die Engine nicht.
