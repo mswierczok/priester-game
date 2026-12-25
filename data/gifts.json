@@ -1,0 +1,5 @@
+{
+  "Lumen": {"duration": 12, "cooldown": 16, "color":"ffba40", "effect":"Zeigt verborgene Zeichen und beleuchtet dunkle Räume.", "paths":["Langer Schein","Morgenlicht"]},
+  "Aegis": {"duration": 7, "cooldown": 11, "color":"67dfff", "effect":"Schützt dich und Jona im Schatten.", "paths":["Zuflucht","Wacht"]},
+  "Echo": {"duration": 14, "cooldown": 18, "color":"c997ff", "effect":"Ruft Spuren früherer Zeugen und die Reihenfolge der Siegel wach.", "paths":["Nachklang","Wiederkehr"]}
+}
