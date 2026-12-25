@@ -16,3 +16,5 @@
 - WebGL-2-Export für GitHub Pages mit lokaler Speicherung und deutschem Ladebildschirm ergänzt.
 - Im Web pausiert zusätzlich P. Ein Klick ins Spielfeld kann die Maus wieder einfangen.
 - Den direkten Veröffentlichungsablauf des Projekts in AGENTS.md festgehalten.
+- Web-HUD verwendet die physischen Tastenbezeichnungen. Die Maus wird im Browser per Klick im Spielfeld eingefangen.
+- Chromium-Integrationstest lädt die Spielmodule, betätigt „Neues Spiel“, prüft auf ein geändertes WebGL-Bild und erfasst Fehlermeldungen.

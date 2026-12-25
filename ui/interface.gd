@@ -127,7 +127,9 @@ func open(id):
 	panel.visible = not hud.visible
 	get_tree().paused = not hud.visible
 	if DisplayServer.get_name()!="headless":
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if hud.visible else Input.MOUSE_MODE_VISIBLE
+		# Browsers require a fresh click on the canvas for pointer lock.
+		var capture = hud.visible and not OS.has_feature("web")
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
 	draw_screen()
 
 func page(id):
@@ -347,6 +349,8 @@ func update_hud(dt,near):
 		prompt.text = "[ %s ]   Seil ziehen     %d / 3" % [game.key_name("Benutzen"),game.rope.pulls]
 	elif absf(game.player.position.z+66.0)<3.0 and game.player.position.y < -8:
 		prompt.text = "[ %s ]    Unter dem Balken ducken" % game.key_name("Ducken")
+	elif OS.has_feature("web") and not near and Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED:
+		prompt.text = "Zum Umsehen ins Spiel klicken"
 	elif not near:
 		for top in game.player.ladders:
 			if game.player.position.y<top.y and Vector2(game.player.position.x-top.x,game.player.position.z-top.z).length()<3.2:

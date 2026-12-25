@@ -46,7 +46,7 @@ async function start() {
   if (!window.Engine) throw Error('Die Spiel-Engine konnte nicht geladen werden.');
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) throw Error('Bitte verwende einen aktuellen Browser mit aktivierter Grafikbeschleunigung. Fehlende Funktionen – '+missing.join(', '));
-  const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":113348,"game.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+  const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":101544,"game.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
   await engine.startGame({
     canvas: document.querySelector('#canvas'),
     onProgress(current, total) {

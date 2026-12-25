@@ -213,7 +213,7 @@ func _physics_process(dt):
 		persist()
 
 func key_name(action):
-	if DisplayServer.get_name()=="headless":
+	if OS.has_feature("web") or DisplayServer.get_name()=="headless":
 		return OS.get_keycode_string(options.keys[action])
 	return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(options.keys[action]))
 

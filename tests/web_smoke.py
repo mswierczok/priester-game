@@ -23,8 +23,9 @@ window.addEventListener('unhandledrejection', event => report('error: ' + event.
 PROBE = """
   const gl = document.querySelector('canvas').getContext('webgl2');
   let frame = 0;
+  let title = '';
   function verifyFrame() {
-    if (++frame < 5) { requestAnimationFrame(verifyFrame); return; }
+    if (++frame < 4 || frame === 5 || frame === 6) { requestAnimationFrame(verifyFrame); return; }
     const pixel = new Uint8Array(4);
     const colors = new Set();
     for (let y = 30; y < gl.drawingBufferHeight; y += 80) {
@@ -33,6 +34,21 @@ PROBE = """
         colors.add(pixel.slice(0,3).join(','));
       }
     }
+    if (frame === 4) {
+      title = Array.from(colors).join('|');
+      const canvas = document.querySelector('#canvas');
+      const rect = canvas.getBoundingClientRect();
+      // Fresh browser profile, first title button starts a new game.
+      for (const type of ['mousedown', 'mouseup']) {
+        canvas.dispatchEvent(new MouseEvent(type, {
+          clientX: rect.left + rect.width * .12, clientY: rect.top + rect.height * .43,
+          button: 0, bubbles: true
+        }));
+      }
+      requestAnimationFrame(verifyFrame);
+      return;
+    }
+    if (title === Array.from(colors).join('|')) report('error: unchanged title');
     report('frame: ' + colors.size);
   }
   requestAnimationFrame(verifyFrame);
@@ -40,7 +56,7 @@ PROBE = """
 
 
 class WebExport(unittest.TestCase):
-    def test_startup(self):
+    def test_new_game(self):
         finished = threading.Event()
         results = []
         served = set()
@@ -60,6 +76,7 @@ class WebExport(unittest.TestCase):
             def do_GET(self):
                 if self.path == PREFIX:
                     shell = (ROOT / 'index.html').read_text()
+                    shell = shell.replace('width="1280" height="720"', 'width="640" height="360"')
                     self_test = shell.replace('</head>', REPORTER + '</head>')
                     data = self_test.replace("loading.style.display = 'none';",
                                              "loading.style.display = 'none';" + PROBE).encode()
@@ -92,7 +109,7 @@ class WebExport(unittest.TestCase):
                     f'http://127.0.0.1:{server.server_port}{PREFIX}']
             with subprocess.Popen(args) as runtime:
                 try:
-                    for _ in range(180):
+                    for _ in range(300):
                         if finished.wait(1) or runtime.poll() is not None:
                             break
                 finally:
@@ -102,7 +119,7 @@ class WebExport(unittest.TestCase):
         self.assertTrue({'web/game.js','web/game.pck','web/game.wasm'} <= served, served)
         self.assertTrue(finished.is_set(), results)
         self.assertFalse([m for m in results if m.startswith('error:')],results)
-        self.assertGreater(int(results[-1].split(':')[1]),12)
+        self.assertGreater(int(results[-1].split(':')[1]), 12)
 
 
 if __name__ == '__main__':
